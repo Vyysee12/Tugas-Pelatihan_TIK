@@ -224,7 +224,7 @@ def periodic_quiz(data):
 
 
 # ===============================
-# ⏳ Pomodoro Timer
+#  Pomodoro Timer
 # ===============================
 
 def pomodoro_timer(data):
@@ -256,7 +256,7 @@ def pomodoro_timer(data):
     return data
 
 # ===============================
-# ⏳ Tambah Player
+#  Tambah Player
 # ===============================
 
 def add_new_player(choose_character):
@@ -269,7 +269,7 @@ def add_new_player(choose_character):
     with open("players.txt", "a", encoding="utf-8") as f:
         f.write(f"{name}\n{char['name']}\n{xp}\n{level}\n")
 
-    print(f"✅ Player {name} berhasil ditambahkan!")
+    print(f"Player {name} berhasil ditambahkan!")
 
 
 def load_all_players():
@@ -311,7 +311,7 @@ def update_player_in_list(updated_player):
 def change_active_player():
     players = load_all_players()
     if not players:
-        print("❌ Belum ada pemain untuk dipilih.")
+        print("Belum ada pemain untuk dipilih.")
         return None
 
     print("\n=== Ganti Pemain Aktif ===")
@@ -324,7 +324,7 @@ def change_active_player():
             selected = players[choice - 1]
             with open("player_data.txt", "w", encoding="utf-8") as f:
                 f.write(f"{selected['name']}\n{selected['character']}\n{selected['xp']}\n{selected['level']}")
-            print(f"✅ Sekarang pemain aktif: {selected['name']} ({selected['character']})")
+            print(f"Sekarang pemain aktif: {selected['name']} ({selected['character']})")
             return selected
         else:
             print("Nomor tidak valid.")
@@ -348,9 +348,9 @@ def update_player_in_list(updated_data):
             f.write(f"{p['name']}\n{p['character']}\n{p['xp']}\n{p['level']}\n")
 
     if found:
-        print("✅ Data pemain diperbarui di daftar semua pemain.")
+        print("Data pemain diperbarui di daftar semua pemain.")
     else:
-        print("⚠️ Pemain aktif belum terdaftar di daftar semua pemain.")
+        print("Pemain aktif belum terdaftar di daftar semua pemain.")
 
 # ===============================
 # 🧠 Program Utama
@@ -376,13 +376,10 @@ def main():
         print("3. Selesaikan Tugas")
         print("4. Main Mini Game Kimia (asik woy)")
         print("5. Pomodoro Timer (belajar time )")
-        print("6. Lihat Profil Pemain")
-        print("7. Tambah Player Baru")
-        print("8. Lihat Semua Pemain")
-        print("9. Ganti Pemain")
+        print("6. Profil")
         print("0. Keluar")
 
-        pilihan = input("Pilih menu (1-9): ")
+        pilihan = input("Pilih menu (1-6): ")
 
         if pilihan == "1":
             add_task()
@@ -406,31 +403,44 @@ def main():
             update_player_in_list(data)
 
         elif pilihan == "6":
-            print(f"\n👤 Nama: {data['name']}")
-            print(f"🎭 Karakter: {data['character']}")
-            print(f"⭐ Level: {data['level']}")
-            print(f"⚡ XP: {data['xp']} / {xp_needed(data['level'])}")
+            print("\n==== MENU ====")
+            print("1. Lihat Profil Pemain")
+            print("2. Tambah Player Baru")
+            print("3. Lihat Semua Pemain")
+            print("4. Ganti Pemain")
+            
+            h = input("Pilih Menu (1-4): ")
 
-        elif pilihan == "7":
-            add_new_player(choose_character)
+            if h == "1":
+             print(f"\n👤 Nama: {data['name']}")
+             print(f"🎭 Karakter: {data['character']}")
+             print(f"⭐ Level: {data['level']}")
+             print(f"⚡ XP: {data['xp']} / {xp_needed(data['level'])}")
+             return pilihan
 
-        elif pilihan == "8":
-            players = load_all_players()
-            if not players:
-                print("❌ Belum ada pemain terdaftar.")
-            else:
-                for i, p in enumerate(players, start=1):
-                    print(f"\nPlayer {i}:")
-                    print(f"Nama     : {p['name']}")
-                    print(f"Karakter : {p['character']}")
-                    print(f"XP       : {p['xp']}")
-                    print(f"Level    : {p['level']}")
+            elif h == "2":
+             add_new_player(choose_character)
+             return pilihan
 
-        elif pilihan == "9":
-            selected = change_active_player()
-            if selected:
-                data = selected  # ubah data aktif ke pemain terpilih
+            elif h == "3":
+             players = load_all_players()
+             if not players:
+                 print(" Belum ada pemain terdaftar.")
+             else:
+                 for i, p in enumerate(players, start=1):
+                     print(f"\nPlayer {i}:")
+                     print(f"Nama     : {p['name']}")
+                     print(f"Karakter : {p['character']}")
+                     print(f"XP       : {p['xp']}")
+                     print(f"Level    : {p['level']}")
+                     return pilihan
 
+            elif h == "4":
+                selected = change_active_player()
+                if selected:
+                    data = selected  # ubah data aktif ke pemain terpilih
+                    return pilihan
+        
         elif pilihan == "0":
             print(f"Sampai jumpa, {data['name']}! Tetap semangat Yh XD")
             break
